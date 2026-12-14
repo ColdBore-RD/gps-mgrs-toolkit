@@ -7,18 +7,23 @@
 // The page shows fix state, latitude/longitude, the MGRS conversion (from the
 // MGRS library), satellites, HDOP, altitude and the raw NMEA stream.
 //
-// Needs no router, no credentials and no secrets.h. Change AP_PASSWORD below.
+// Needs no router. The AP password lives in secrets.h (gitignored): copy
+// secrets.h.example to secrets.h and set BENCH_AP_PASSWORD; the build stops without it.
 // Nothing is stored: positions only exist in RAM and on the phone's screen.
 
 #include <WiFi.h>
 #include <WebServer.h>
 #include <TinyGPSPlus.h>
 #include <MGRS.h>
+#include "secrets.h"
 #include "page.h"
 
 // ---- settings ---------------------------------------------------------
 static const char* AP_SSID     = "gps-bench";
-static const char* AP_PASSWORD = "gpsbench24";   // at least 8 characters
+#ifndef BENCH_AP_PASSWORD
+#error "BENCH_AP_PASSWORD is missing from secrets.h (copy secrets.h.example)"
+#endif
+static const char* AP_PASSWORD = BENCH_AP_PASSWORD;   // at least 8 characters
 static const uint32_t GPS_BAUD = 9600;
 
 // GPS TX -> GPS_RX_PIN, GPS RX -> GPS_TX_PIN (GPIO numbers)
