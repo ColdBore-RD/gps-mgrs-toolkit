@@ -13,7 +13,7 @@ Field check for the GPS + MGRS path with no computer. The board starts its own W
 1. Wire the GPS (9600 baud NMEA). Defaults: C3 GPS TX to GPIO20 (D7), GPS RX to GPIO21 (D6); S3 GPS TX to GPIO44 (D7), GPS RX to GPIO43 (D6). The sketch picks the pair from the build target.
 2. Build and upload (libraries: TinyGPSPlus, local `..\MGRS`). On an S3 use `esp32:esp32:XIAO_ESP32S3`, on a C3 `esp32:esp32:XIAO_ESP32C3`.
 3. Power from USB or a power bank, take the antenna outside.
-4. On a phone join `gps-bench` (password in the sketch, change it), open `http://192.168.4.1`.
+4. On a phone join `gps-bench` (password from your `secrets.h`), open `http://192.168.4.1`.
 
 ## Page
 - FIX / NO FIX badge and fix age. "no NMEA - check wiring" if nothing arrives from the GPS.
@@ -25,7 +25,7 @@ Field check for the GPS + MGRS path with no computer. The board starts its own W
 - Cold Bore R&D logo and a link to this repo.
 
 ## Notes
-- No router, credentials or `secrets.h`. Nothing is stored; the position exists only in RAM and on the phone screen.
+- No router. Copy `secrets.h.example` to `secrets.h` and set `BENCH_AP_PASSWORD` (at least 8 characters); the sketch will not build without it. Nothing is stored; the position exists only in RAM and on the phone screen.
 - **The basemap needs internet on the phone.** The tiles are fetched by the phone, not the board. Joined to `gps-bench` (no internet) most phones fall back to mobile data for other traffic; if yours does not, only the basemap is missing: the grid, marker, MGRS and all readings still work on a plain background. Tiles come from tile.openstreetmap.org (light use only, see their tile policy).
 - The grid is drawn in the page from WGS84-to-UTM math, centered on the map. It uses the plain 6-degree zone of the map center, so it ignores the Norway and Svalbard exception zones and is not drawn beyond 84N / 80S. The MGRS string at the top comes from the library on the board and is the authoritative value.
 - The page is open to anyone who knows the AP password, so don't leave it running near a fixed location.
