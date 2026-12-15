@@ -23,7 +23,9 @@ static const char* AP_SSID     = "gps-bench";
 #ifndef BENCH_AP_PASSWORD
 #error "BENCH_AP_PASSWORD is missing from secrets.h (copy secrets.h.example)"
 #endif
-static const char* AP_PASSWORD = BENCH_AP_PASSWORD;   // at least 8 characters
+// WPA2 needs 8+ characters; softAP() fails at runtime otherwise. This also catches a copied, unfilled template.
+static_assert(sizeof(BENCH_AP_PASSWORD) - 1 >= 8, "BENCH_AP_PASSWORD in secrets.h must be 8+ characters (WPA2)");
+static const char* AP_PASSWORD = BENCH_AP_PASSWORD;
 static const uint32_t GPS_BAUD = 9600;
 
 // GPS TX -> GPS_RX_PIN, GPS RX -> GPS_TX_PIN (GPIO numbers)
