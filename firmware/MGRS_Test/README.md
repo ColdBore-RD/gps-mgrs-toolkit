@@ -1,6 +1,6 @@
 # MGRS_Test
 
-Multi-point desk test for the [`MGRS`](../MGRS/README.md) library, exercising 5 globally
+Multi-point desk test for the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library, exercising 5 globally
 distributed reference points and printing the full MGRS breakdown (string, zone, band, grid
 square) for each.
 

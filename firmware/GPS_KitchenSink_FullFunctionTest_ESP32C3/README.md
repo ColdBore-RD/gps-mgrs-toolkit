@@ -4,7 +4,7 @@ Full-featured GPS status dump on the Seeed XIAO ESP32-C3: satellites, position, 
 course, UTC date/time, HDOP, link diagnostics, and a live MGRS conversion of the current fix.
 
 > **v2 available:** [`GPS_KitchenSink_FullFunctionTest_ESP32C3_v2`](../GPS_KitchenSink_FullFunctionTest_ESP32C3_v2/README.md)
-> swaps the embedded MGRS conversion described below for the [`MGRS`](../MGRS/README.md) library.
+> swaps the embedded MGRS conversion described below for the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library.
 > Everything else is identical. v2 is the recommended version going forward; this v1 sketch is
 > kept as the original zero-dependency reference implementation.
 
@@ -66,13 +66,13 @@ arduino-cli monitor -p COM3 -c baudrate=115200
 
 ## Note on MGRS Conversion
 
-This sketch does **not** depend on the [`MGRS`](../MGRS/README.md) library — it embeds its own
+This sketch does **not** depend on the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library — it embeds its own
 self-contained `latLonToMGRS()` implementation so the `.ino` file has zero external
 dependencies beyond `TinyGPSPlus`. The embedded implementation uses the same WGS84 Transverse
 Mercator math and MGRS grid-square lettering as the library, but formats its output with spaces
 (`18S UJ 23394 07395`) instead of the library's compact form (`18SUJ2339407395`). The two
 implementations are algorithmically equivalent; the library's implementation is the one that
-should be treated as the source of truth going forward (see [`MGRS/README.md`](../MGRS/README.md)).
+should be treated as the source of truth going forward (see [mgrs-arduino](https://github.com/ColdBore-RD/mgrs-arduino)).
 See [`GPS_KitchenSink_FullFunctionTest_ESP32C3_v2`](../GPS_KitchenSink_FullFunctionTest_ESP32C3_v2/README.md)
 for the library-based version of this sketch.
 

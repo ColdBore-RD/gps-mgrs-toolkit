@@ -5,8 +5,8 @@
   <h1>GPS MGRS Toolkit</h1>
 
   <p>
-    A from-scratch, dependency-free WGS84 &rarr; UTM &rarr; MGRS library for Arduino, with GPS test
-    sketches for the Seeed XIAO ESP32-C3.
+    GPS test sketches for the Seeed XIAO ESP32-C3 and ESP32-S3, built on the from-scratch
+    <a href="https://github.com/ColdBore-RD/mgrs-arduino">MGRS</a> library for Arduino (WGS84 &rarr; UTM &rarr; MGRS).
   </p>
 
 <!-- Badges -->
@@ -14,7 +14,7 @@
   <a href="https://github.com/ColdBore-RD/gps-mgrs-toolkit/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue" alt="license: MIT" />
   </a>
-  <img src="https://img.shields.io/badge/MGRS_library-1.1.2-76FF4B" alt="MGRS library version" />
+  <img src="https://img.shields.io/badge/MGRS_library-1.2.0-76FF4B" alt="MGRS library version" />
   <img src="https://img.shields.io/badge/board-XIAO_ESP32--C3-4BC92A" alt="board" />
   <img src="https://img.shields.io/badge/framework-Arduino_(esp32_3.x)-00979D" alt="framework" />
   <a href="https://github.com/ColdBore-RD/gps-mgrs-toolkit/commits/main">
@@ -29,7 +29,7 @@
 </p>
 
 <h4>
-    <a href="firmware/MGRS/README.md">Library Docs</a>
+    <a href="https://github.com/ColdBore-RD/mgrs-arduino">Library Docs</a>
   <span> · </span>
     <a href="https://github.com/ColdBore-RD/gps-mgrs-toolkit/issues/">Report Bug</a>
   <span> · </span>
@@ -71,13 +71,15 @@
 ## About the Project
 
 This repository is a Seeed XIAO ESP32-C3 GPS development platform. It pairs a hardware UART GPS
-feed (parsed with [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)) with **MGRS**, a
-custom, dependency-free Arduino library that converts WGS84 latitude/longitude into
+feed (parsed with [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)) with
+[**MGRS**](https://github.com/ColdBore-RD/mgrs-arduino), our own dependency-free Arduino library that converts WGS84 latitude/longitude into
 [Military Grid Reference System](https://en.wikipedia.org/wiki/Military_Grid_Reference_System)
 (MGRS) coordinates via an intermediate UTM projection.
 
-The repo contains the library itself plus a set of standalone test sketches used to validate GPS
-wiring, UART decoding, and the UTM/MGRS math independently of one another.
+The library started here and now has its own repository,
+[mgrs-arduino](https://github.com/ColdBore-RD/mgrs-arduino). This repo contains a set of standalone test
+sketches used to validate GPS wiring, UART decoding, and the UTM/MGRS math independently of one
+another.
 
 <div align="center">
   <img src="docs/images/mgrs-world-grid.png" alt="MGRS grid zones with the library's output for nine reference points" width="100%" />
@@ -110,7 +112,7 @@ wiring, UART decoding, and the UTM/MGRS math independently of one another.
   <summary>Libraries</summary>
   <ul>
     <li><a href="https://github.com/mikalhart/TinyGPSPlus">TinyGPSPlus</a> — NMEA sentence parsing</li>
-    <li><code>MGRS</code> — this repo's custom WGS84 &rarr; UTM &rarr; MGRS library (no external dependencies)</li>
+    <li><a href="https://github.com/ColdBore-RD/mgrs-arduino">MGRS</a> — our WGS84 &rarr; UTM &rarr; MGRS library (no external dependencies)</li>
   </ul>
 </details>
 
@@ -130,7 +132,8 @@ wiring, UART decoding, and the UTM/MGRS math independently of one another.
 ### Validated MGRS Output
 
 The following control points are used across the test suite (see
-[`MGRS_Validation/`](firmware/MGRS_Validation/README.md) and [`tests/host/`](tests/host/README.md))
+[`MGRS_Validation/`](firmware/MGRS_Validation/README.md) and the library's
+[`tests/host/`](https://github.com/ColdBore-RD/mgrs-arduino/tree/main/tests/host))
 to confirm the library's output. Every string was cross-checked against an independent
 implementation:
 
@@ -157,15 +160,15 @@ fixes.
 <!-- Testing -->
 ### Testing
 
-`tests/host` compiles the library with a desktop C++ compiler and checks all fourteen strings,
-that `latLonToUTM` reports the exception zone it projected in, and that out-of-range, NaN and
-infinite inputs return `false`, so math changes can be verified without flashing a board. See
-[`tests/host/README.md`](tests/host/README.md).
+The conversion math is tested in the library's repo: a
+[host test](https://github.com/ColdBore-RD/mgrs-arduino/tree/main/tests/host) checks all fourteen strings on a PC,
+and a [GeographicLib comparison](https://github.com/ColdBore-RD/mgrs-arduino/tree/main/tests/geographiclib) checks
+random points. `MGRS_Validation` prints ten reference points on a board.
 
 <!-- Known Limitations -->
 ### Known Limitations
 
-See [`MGRS/README.md` &rarr; Limitations](firmware/MGRS/README.md#limitations) for the full list.
+See the library's [Limitations](https://github.com/ColdBore-RD/mgrs-arduino#limitations) for the full list.
 In short: 1 m (10-digit) precision only, no MGRS &rarr; lat/lon, no UPS above 84N / below 80S,
 and the library needs 64-bit `double` and 32-bit `int` (ESP32 is fine; classic AVR is not).
 
@@ -177,7 +180,7 @@ and the library needs 64-bit `double` and 32-bit `int` (ESP32 is fine; classic A
 
 - [arduino-cli](https://arduino.github.io/arduino-cli/) or the Arduino IDE
 - ESP32 board package installed (`esp32:esp32`)
-- `TinyGPSPlus` library installed (Library Manager, or clone alongside this repo)
+- `MGRS` and `TinyGPSPlus` libraries installed (Library Manager)
 - MQTT sketches only: `PubSubClient`; display sketches: `Adafruit GFX Library`, `Adafruit ILI9341`,
   `XPT2046_Touchscreen`, `ArduinoJson`
 - A GPS module capable of NMEA-0183 output at 9600 baud (only needed for the GPS sketches — the
@@ -192,20 +195,13 @@ Clone the repository:
 git clone https://github.com/ColdBore-RD/gps-mgrs-toolkit.git
 ```
 
-Install the `MGRS` library by copying (or symlinking) the `firmware/MGRS/` folder into your Arduino
-libraries directory:
+Install `MGRS` and `TinyGPSPlus` through the Arduino Library Manager, or:
 
 ```bash
-cp -r firmware/MGRS "$HOME/Documents/Arduino/libraries/MGRS"
-# or skip the copy and pass it per build:
-# arduino-cli compile --library firmware/MGRS --fqbn esp32:esp32:XIAO_ESP32C3 firmware/MGRS_Test
+arduino-cli lib install MGRS TinyGPSPlus
 ```
 
-Install `TinyGPSPlus` through the Arduino Library Manager, or:
-
-```bash
-arduino-cli lib install TinyGPSPlus
-```
+If you copied `firmware/MGRS` into your libraries folder for an earlier version, delete that copy first.
 
 <!-- Wiring -->
 ### Wiring
@@ -221,10 +217,10 @@ arduino-cli lib install TinyGPSPlus
 ### Compiling and Flashing
 
 The ESP32-C3 sketches target the XIAO ESP32-C3 (the `*_ESP32S3` sketches use
-`--fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc`). Pass `--library firmware/MGRS` if the library isn't installed:
+`--fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc`):
 
 ```bash
-arduino-cli compile --library firmware/MGRS --fqbn esp32:esp32:XIAO_ESP32C3 firmware/<sketch_folder>
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 firmware/<sketch_folder>
 
 arduino-cli board list   # find the COM port
 
@@ -259,23 +255,22 @@ void setup()
 void loop() {}
 ```
 
-See [`MGRS/README.md`](firmware/MGRS/README.md) for the full API reference.
+See [mgrs-arduino](https://github.com/ColdBore-RD/mgrs-arduino#api) for the full API reference.
 
 <!-- Repository Structure -->
 ## Repository Structure
 
 | Path | Type | Description |
 |---|---|---|
-| [`firmware/MGRS/`](firmware/MGRS/README.md) | Arduino library | `latLonToMGRS()` — WGS84 lat/lon &rarr; UTM &rarr; 10-digit MGRS |
 | [`firmware/GPS_Basic_Test_ESP32C3/`](firmware/GPS_Basic_Test_ESP32C3/README.md) | Test sketch | Raw NMEA passthrough / UART wiring sanity check |
 | [`firmware/GPS_KitchenSink_FullFunctionTest_ESP32C3/`](firmware/GPS_KitchenSink_FullFunctionTest_ESP32C3/README.md) | Test sketch | Full `TinyGPSPlus` field dump + live MGRS conversion (embedded, zero-dependency MGRS math) |
-| [`firmware/GPS_KitchenSink_FullFunctionTest_ESP32C3_v2/`](firmware/GPS_KitchenSink_FullFunctionTest_ESP32C3_v2/README.md) | Test sketch | Same as above, using the [`MGRS`](firmware/MGRS/README.md) library instead of embedded math — recommended version |
+| [`firmware/GPS_KitchenSink_FullFunctionTest_ESP32C3_v2/`](firmware/GPS_KitchenSink_FullFunctionTest_ESP32C3_v2/README.md) | Test sketch | Same as above, using the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library instead of embedded math — recommended version |
 | [`firmware/UTM_Test/`](firmware/UTM_Test/README.md) | Test sketch | Single-point UTM/MGRS field dump against a known control point |
 | [`firmware/MGRS_Test/`](firmware/MGRS_Test/README.md) | Test sketch | MGRS conversion across 5 global reference points |
 | [`firmware/MGRS_Validation/`](firmware/MGRS_Validation/README.md) | Test sketch | MGRS string output checked against known-correct values |
 | [`firmware/GPS_MQTT_Diagnostic_ESP32C3/`](firmware/GPS_MQTT_Diagnostic_ESP32C3/README.md) | Test sketch | Same full GPS field set as the kitchen-sink sketches, published as JSON over MQTT for viewing in Node-RED |
 | [`firmware/GPS_MQTT_Display_ESP32S3/`](firmware/GPS_MQTT_Display_ESP32S3/README.md) | Test sketch | Waveshare ESP32-S3-Zero + ILI9341 TFT — subscribes to the MQTT diagnostic feed and renders it as a physical dashboard |
-| [`tests/host/`](tests/host/README.md) | Host test | Runs the `MGRS` library on a PC against 14 reference strings plus zone and invalid-input checks (no board needed) |
+| [`tests/bench-xiao-esp32s3/`](tests/bench-xiao-esp32s3/README.md) | Bench record | Results of the sketches on a XIAO ESP32-S3 |
 | `docs/pinouts/` | Reference | XIAO ESP32-C3 pinout diagram |
 | `docs/images/` | Reference | Logo and README diagrams (`make_diagrams.py` regenerates the SVGs) |
 

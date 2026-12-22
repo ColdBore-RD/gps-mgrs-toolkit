@@ -9,7 +9,7 @@ laptop tethered to the serial port.
 
 The kitchen-sink sketches dump full GPS status to the serial monitor. This sketch does the same
 underlying read (via `TinyGPSPlus`) and the same MGRS conversion (via the
-[`MGRS`](../MGRS/README.md) library), but publishes the result as JSON over Wi-Fi/MQTT instead —
+[`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library), but publishes the result as JSON over Wi-Fi/MQTT instead —
 useful for field testing the GPS module away from a computer, or for feeding a Node-RED dashboard.
 
 ## Hardware
@@ -61,16 +61,16 @@ module is producing NMEA data at all.
 
 ## Installation
 
-1. This sketch requires the [`MGRS`](../MGRS/README.md) library and the `PubSubClient` library
-   (install both with `arduino-cli lib install`, or `--library ../MGRS` for the local one).
+1. This sketch requires the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino), `TinyGPSPlus` and `PubSubClient` libraries:
+   `arduino-cli lib install MGRS TinyGPSPlus PubSubClient`.
 2. Copy `secrets.h.example` to `secrets.h` and fill in your Wi-Fi SSID/password and MQTT broker host/port/user/password.
    `secrets.h` is covered by the project `.gitignore` — it is never committed.
 3. The broker must already have a user provisioned for this device (this sketch does not create
    one). See "Broker setup" below.
 
 ```bash
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 --library "../MGRS" GPS_MQTT_Diagnostic_ESP32C3
-arduino-cli compile --upload -p COM3 --fqbn esp32:esp32:XIAO_ESP32C3 --library "../MGRS" GPS_MQTT_Diagnostic_ESP32C3
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 GPS_MQTT_Diagnostic_ESP32C3
+arduino-cli compile --upload -p COM3 --fqbn esp32:esp32:XIAO_ESP32C3 GPS_MQTT_Diagnostic_ESP32C3
 arduino-cli monitor -p COM3 -c baudrate=115200
 ```
 

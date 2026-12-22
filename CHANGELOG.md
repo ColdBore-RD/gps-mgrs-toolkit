@@ -6,6 +6,12 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/); ve
 ### Added
 - `GPS_WiFi_Bench_Test`: field test sketch for XIAO ESP32-C3 and ESP32-S3. The board runs its own Wi-Fi access point and serves a phone page with fix state, lat/lon, MGRS, satellites, HDOP, raw NMEA, a map centered on the position with an MGRS grid overlay (basemap needs internet on the phone), the CBRD logo and a repo link, so no computer is needed outdoors.
 - `tests/bench-xiao-esp32s3`: bench record for the sketches on the S3 (pins 44/43).
+### Changed
+- The sketches use the published [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library, 1.2.0, from Library Manager. Same conversion math as 1.1.2.
+### Fixed
+- `GPS_WiFi_Bench_Test`: the `s3` profile set `CDCOnBoot=cdc`, which turns USB serial off on XIAO boards. It now uses the board default, which leaves it on.
+### Removed
+- `firmware/MGRS` and `tests/host`: both now live in [mgrs-arduino](https://github.com/ColdBore-RD/mgrs-arduino). If you copied `firmware/MGRS` into your libraries folder, delete that copy and install `MGRS` from Library Manager.
 
 ## [1.1.2] — 2026-11-15
 Fixes the library defects found by external testing of 1.1.1 (30 M points against GeographicLib 2.5).

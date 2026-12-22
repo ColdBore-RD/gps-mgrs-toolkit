@@ -1,6 +1,6 @@
 """Regenerate docs/images/mgrs-world-grid.svg and mgrs-breakdown.svg (stdlib only).
 
-MGRS strings below are the library's own output (tests/host/host_test.cpp vectors).
+MGRS strings below are the library's own output (mgrs-arduino, tests/host/host_test.cpp vectors).
 The world map's land polygons live in world-land.json next to this script
 (Natural Earth 50m land, public domain, pre-clipped to lon -180..180,
 lat -80..84); if that file is absent the grid still renders, without land.

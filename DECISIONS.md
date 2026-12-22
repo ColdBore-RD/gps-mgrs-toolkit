@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-22 - Use the published MGRS library, drop the bundled copy
+Options considered: keep `firmware\MGRS` and sync it with mgrs-arduino by hand, a git submodule, depend on the Library Manager release. Chosen: Library Manager. Why: one copy of the math, and pinned versions in `sketch.yaml`. Consequence: the host test moved with the library, and `--library firmware\MGRS` no longer works. Supersedes 2026-10-22.
+
 ## 2026-11-15 - v1.1.2 scope: patch 0001 only
 Shipped the fixes of the external report's patch 0001 (F1 exception-zone re-projection, F4/N1 NaN, F2 lat 84, F3 lon 180), re-implemented because the patch files were not in the bundle. Patch 0002 (N2, northing 1e7 for lat in [-8.4e-15, 0)) left out: low severity, unreachable from a GPS fix; listed as a limitation. lon 180 maps to zone 60 (the report's choice; wrapping to 01 was the alternative). `latLonToUTM` now returns the exception zone so its raw E/N match the MGRS string.
 

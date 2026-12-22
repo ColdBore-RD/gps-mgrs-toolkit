@@ -1,6 +1,6 @@
 # UTM_Test
 
-Single-point desk test for the [`MGRS`](../MGRS/README.md) library, printing every field of the
+Single-point desk test for the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library, printing every field of the
 conversion — MGRS string, zone, band, grid square, and raw UTM easting/northing — for one known
 control point.
 
@@ -59,5 +59,4 @@ are treated as validated output.)
 
 A `FAILED` result would indicate the input coordinate fell outside the library's valid range
 (latitude -80 to 84, longitude -180 to 180) — which should never happen for this fixed control
-point, so a failure here means a regression in [`MGRS.cpp`](../MGRS/src/MGRS.cpp) or
-[`UTM.cpp`](../MGRS/src/UTM.cpp).
+point, so a failure here means a regression in the library.

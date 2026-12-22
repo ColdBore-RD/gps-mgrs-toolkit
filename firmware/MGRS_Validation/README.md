@@ -1,16 +1,15 @@
 # MGRS_Validation
 
-Reference-string validation test for the [`MGRS`](../MGRS/README.md) library: 10 global points,
+Reference-string validation test for the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) library: 10 global points,
 each checked against a known-correct MGRS output string. The same vectors run on a PC, without a
-board, in [`tests/host`](../../tests/host/README.md).
+board, in the library's [`tests/host`](https://github.com/ColdBore-RD/mgrs-arduino/tree/main/tests/host).
 
 ## Purpose
 
 Where [`MGRS_Test`](../MGRS_Test/README.md) checks structural correctness across a spread of
 points, `MGRS_Validation` is the precision check — it prints only the final MGRS string for each
 point, meant to be diffed directly against externally-verified reference values. This is the
-sketch to run after any change to the projection or grid-lettering math in
-[`MGRS.cpp`](../MGRS/src/MGRS.cpp) or [`UTM.cpp`](../MGRS/src/UTM.cpp).
+sketch to run after moving to a new version of the library.
 
 ## Hardware
 
