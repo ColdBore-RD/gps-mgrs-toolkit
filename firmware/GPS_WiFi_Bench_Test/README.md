@@ -11,7 +11,7 @@ Field check for the GPS + MGRS path with no computer. The board starts its own W
 
 ## Use
 1. Wire the GPS (9600 baud NMEA). Defaults: C3 GPS TX to GPIO20 (D7), GPS RX to GPIO21 (D6); S3 GPS TX to GPIO44 (D7), GPS RX to GPIO43 (D6). The sketch picks the pair from the build target.
-2. Build and upload (libraries: TinyGPSPlus, local `..\MGRS`). On an S3 use `esp32:esp32:XIAO_ESP32S3`, on a C3 `esp32:esp32:XIAO_ESP32C3`.
+2. Build and upload (libraries: TinyGPSPlus and [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino); `sketch.yaml` pins both for the S3). On an S3 use `esp32:esp32:XIAO_ESP32S3`, on a C3 `esp32:esp32:XIAO_ESP32C3`.
 3. Power from USB or a power bank, take the antenna outside.
 4. On a phone join `gps-bench` (password from your `secrets.h`), open `http://192.168.4.1`.
 

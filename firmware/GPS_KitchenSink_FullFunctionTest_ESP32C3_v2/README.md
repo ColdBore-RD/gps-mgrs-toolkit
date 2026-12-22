@@ -2,7 +2,7 @@
 
 Same full-featured GPS status dump as
 [`GPS_KitchenSink_FullFunctionTest_ESP32C3`](../GPS_KitchenSink_FullFunctionTest_ESP32C3/README.md),
-with the MGRS conversion switched over to the [`MGRS`](../MGRS/README.md) Arduino library instead
+with the MGRS conversion switched over to the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) Arduino library instead
 of an embedded implementation.
 
 ## Purpose
@@ -30,12 +30,12 @@ diagnostics) is unchanged from v1.
 
 ## Installation
 
-This sketch requires the [`MGRS`](../MGRS/README.md) library to be installed (see the library's
-README), or compiled with `arduino-cli`'s `--library` flag pointed at the `MGRS/` folder:
+This sketch requires the [`MGRS`](https://github.com/ColdBore-RD/mgrs-arduino) and `TinyGPSPlus` libraries:
 
 ```bash
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 --library "../MGRS" GPS_KitchenSink_FullFunctionTest_ESP32C3_v2
-arduino-cli compile --upload -p COM3 --fqbn esp32:esp32:XIAO_ESP32C3 --library "../MGRS" GPS_KitchenSink_FullFunctionTest_ESP32C3_v2
+arduino-cli lib install MGRS TinyGPSPlus
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 GPS_KitchenSink_FullFunctionTest_ESP32C3_v2
+arduino-cli compile --upload -p COM3 --fqbn esp32:esp32:XIAO_ESP32C3 GPS_KitchenSink_FullFunctionTest_ESP32C3_v2
 arduino-cli monitor -p COM3 -c baudrate=115200
 ```
 
