@@ -165,6 +165,10 @@ The conversion math is tested in the library's repo: a
 and a [GeographicLib comparison](https://github.com/ColdBore-RD/mgrs-arduino/tree/main/tests/geographiclib) checks
 random points. `MGRS_Validation` prints ten reference points on a board.
 
+The first test campaign and the two bugs it found are written up on our site:
+[Right to a millimeter, wrong by 374 km](https://coldborerd.com/log/satellite-to-grid-square/), with the
+[full report](https://coldborerd.com/articles/mgrs-differential-test/).
+
 <!-- Known Limitations -->
 ### Known Limitations
 
@@ -317,6 +321,7 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information
 
 Cold Bore Research & Development
 
+- Website: [coldborerd.com](https://coldborerd.com/)
 - GitHub: [github.com/ColdBore-RD](https://github.com/ColdBore-RD/)
 - Instagram: [@coldbore_rd](https://www.instagram.com/coldbore_rd/)
 - Email: [ColdBoreRD@proton.me](mailto:ColdBoreRD@proton.me)
